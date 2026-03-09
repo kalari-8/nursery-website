@@ -716,18 +716,7 @@ function goS2(){
     document.getElementById('largePayBtns').style.display='flex';
     const ln2=document.getElementById('lname').value.trim(),ph2=document.getElementById('phone').value.trim(),ad2=document.getElementById('address').value.trim(),ci2=document.getElementById('city').value.trim(),pi2=document.getElementById('pin').value.trim(),di2=document.getElementById('district').value.trim();
     const itemsWA=cart.map(i=>`${i.e||'🌸'} ${i.name} x${i.qty} = ₹${i.price*i.qty}`).join('%0A');
-    const waMsg=encodeURIComponent(`🌸 Hi Eden Garden! I'd like to place an order.
-
-Name: ${fn} ${ln2}
-Phone: ${ph2}
-Address: ${ad2}, ${ci2}, ${di2}, Kerala - ${pi2}
-
-Items:
-${cart.map(i=>`${i.e||'🌸'} ${i.name} x${i.qty} = ₹${i.price*i.qty}`).join('
-')}
-
-Subtotal: ₹${sub}
-Please confirm shipping cost.`);
+    const waMsg=encodeURIComponent(`🌸 Hi Eden Garden! I'd like to place an order.\n\nName: ${fn} ${ln2}\nPhone: ${ph2}\nAddress: ${ad2}, ${ci2}, ${di2}, Kerala - ${pi2}\n\nItems:\n${cart.map(i=>`${i.e||'🌸'} ${i.name} x${i.qty} = ₹${i.price*i.qty}`).join('\n')}\n\nSubtotal: ₹${sub}\nPlease confirm shipping cost.`);
     document.getElementById('largeWABtn').onclick=()=>window.open(`https://wa.me/${CFG.wa_team}?text=${waMsg}`,'_blank');
     goStep(2);
     return;
